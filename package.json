@@ -23,6 +23,8 @@
     "dev:backend": "npm run start:dev --workspace=backend",
     "build:tizen": "docker build -f ./tizen/Dockerfile -t reiverr-tizen . && docker run --rm --entrypoint cat reiverr-tizen /usr/src/app/tizen/Reiverr.wgt > tizen/Reiverr.wgt",
     "deploy:tizen": "npm run build:tizen && docker run --rm -v \"$(pwd)/tizen:/tizen:ro\" reiverr-tizen",
+    "build:webos": "docker build -f ./webos/Dockerfile -t reiverr-webos . && docker run --rm --entrypoint cat reiverr-webos /usr/src/app/Reiverr.ipk > webos/Reiverr.ipk",
+    "deploy:webos": "npm run build:webos && docker run --rm reiverr-webos",
     "build:android": "docker build -f ./android/Dockerfile -t reiverr-android . && docker run --rm -e KEYSTORE_PASSWORD -v \"$(pwd)/android:/out\" reiverr-android",
     "deploy:android": "npm run build:android --",
     "test": "npm run test --workspace=frontend && npm run test --workspace=backend",

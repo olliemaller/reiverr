@@ -317,6 +317,15 @@ describe('navigating', () => {
 		expect(onBackA).toHaveBeenCalledTimes(1);
 		expect(onBackPage).not.toHaveBeenCalled();
 	});
+
+	it('takes the Back button of webOS remotes as back', async () => {
+		const onBack = vi.fn();
+		await mountTree([{ name: 'page', children: [{ name: 'a', onBack }] }]);
+
+		document.body.dispatchEvent(new KeyboardEvent('keydown', { keyCode: 461, bubbles: true }));
+
+		expect(onBack).toHaveBeenCalledTimes(1);
+	});
 });
 
 describe('setting the focus index', () => {

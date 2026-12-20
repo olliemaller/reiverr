@@ -148,9 +148,21 @@ With Docker Desktop, `npm run deploy:android host.docker.internal` installs into
 
 The APK is signed with a key that is stored in `android/keystore/` on the first build. If you want to update the app, it needs to be signed with the same key. To sign with a keystore of your own, put it there as `reiverr.jks` and set `KEYSTORE_PASSWORD`. An APK you build is signed with a different key than the release APKs, so switching between the two means uninstalling the app first.
 
-### WebOS
+### webOS / LG Smart TVs
 
-Planned
+The webOS build has not been tested on a real TV yet. If you have one, let me know how it works. The app targets the browser of webOS 5 (2020 TVs) and newer; older TVs have an older browser and may not run it.
+
+Each release has a ready-built `Reiverr.ipk` on the [releases page](https://github.com/aleksilassila/reiverr/releases). webOS packages are not signed, so it installs on a TV in one of two ways:
+
+- **Developer mode**: install the [Developer Mode app](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app) from the LG Content Store, sign in with an LG developer account and turn on Dev Mode Status and Key Server. Then install the package with the [webOS CLI](https://webostv.developer.lge.com/develop/tools/cli-installation) (`ares-install --device <device> Reiverr.ipk`) or with [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop). The developer mode session expires after a while (50 hours at first) unless it is extended in the app, and the app is removed when it does.
+- **Homebrew Channel**: on a [rooted TV](https://www.webosbrew.org/) with the Homebrew Channel, install the package with webOS Dev Manager, or copy it to the TV and install it from the Homebrew Channel. The app then stays installed.
+
+Alternatively, you can build and install the app from source with Docker, on a TV in developer mode:
+
+1. Obtain your TV's IP address, and the passphrase shown in the Developer Mode app
+2. Run `npm run deploy:webos <TV_IP> <PASSPHRASE>` to build and install the app on your TV
+
+`npm run build:webos` only builds the package into `webos/Reiverr.ipk`.
 
 > [!NOTE]
 > If you have any questions or run into issues or bugs, you can start a [discussion](https://github.com/aleksilassila/reiverr/discussions) or open an [issue](https://github.com/aleksilassila/reiverr/issues). If find a feature request that you'd like to see implemented, you can react to it with a thumbs up.

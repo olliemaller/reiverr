@@ -747,7 +747,13 @@ export function handleKeyboardNavigation(event: KeyboardEvent) {
 		}
 	} else if (event.key === 'Enter') {
 		handleEnterKeyDown(currentlyFocusedObject, event.shiftKey);
-	} else if (event.key === 'Back' || event.key === 'XF86Back' || event.key === 'Escape') {
+	} else if (
+		event.key === 'Back' ||
+		event.key === 'XF86Back' ||
+		event.key === 'Escape' ||
+		// The Back button of LG webOS remotes, which has no key name on every webOS version
+		event.keyCode === 461
+	) {
 		currentlyFocusedObject.back();
 	} else {
 		return;
